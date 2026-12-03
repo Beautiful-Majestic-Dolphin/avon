@@ -102,3 +102,6 @@ opt-level = 3
 
 [profile.dev.package."*"]
 opt-level = 1
+# No debug info for third-party deps: on macOS it stays in per-object .o files
+# under target/debug/deps and was the main source of target/ bloat.
+debug = false
