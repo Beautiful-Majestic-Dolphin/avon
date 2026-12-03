@@ -49,12 +49,12 @@ jobs:
             strip: false
             features: ""
           - target: x86_64-apple-darwin
-            runner: macos-13
+            runner: macos-15-intel
             cross: false
             strip: true
             features: keychain
           - target: aarch64-apple-darwin
-            runner: macos-14
+            runner: macos-15
             cross: false
             strip: true
             features: keychain
@@ -269,7 +269,7 @@ jobs:
   package-macos:
     name: Package macOS Universal
     needs: build-agent
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Checkout code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0

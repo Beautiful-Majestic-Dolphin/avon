@@ -30,7 +30,7 @@ jobs:
       matrix:
         include:
           - { os: linux,   runner: ubuntu-24.04 }
-          - { os: macos,   runner: macos-14 }
+          - { os: macos,   runner: macos-15 }
           - { os: windows, runner: windows-2022 }
     services:
       postgres:
