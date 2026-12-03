@@ -39,7 +39,12 @@ impl Tun {
             return Err(TunError::Io(std::io::Error::last_os_error()));
         }
         Ok(Self {
-            fd: AsyncFd::with_interest(owned, Interest::READABLE | Interest::WRITABLE)?,
+            // SAFETY: `owned` is an OwnedFd moved into the AsyncFd, so the fd stays open and
+            // refers to the same file description for the AsyncFd's whole lifetime.
+            fd: unsafe {
+                AsyncFd::register_with_interest(owned, Interest::READABLE | Interest::WRITABLE)
+            }
+            .map_err(std::io::Error::from)?,
             name: name.to_string(),
             mtu,
         })
@@ -64,7 +69,12 @@ impl Tun {
             return Err(TunError::Io(std::io::Error::last_os_error()));
         }
         Ok(Self {
-            fd: AsyncFd::with_interest(fd, Interest::READABLE | Interest::WRITABLE)?,
+            // SAFETY: `fd` is an OwnedFd moved into the AsyncFd, so the fd stays open and
+            // refers to the same file description for the AsyncFd's whole lifetime.
+            fd: unsafe {
+                AsyncFd::register_with_interest(fd, Interest::READABLE | Interest::WRITABLE)
+            }
+            .map_err(std::io::Error::from)?,
             name: name.to_string(),
             mtu,
         })
